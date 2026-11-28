@@ -40,7 +40,17 @@ measure() {
   printf "%-28s %8s   %2s threads   %s\n" "$label" "$memory" "$(threads $pid)" "$cpu"
 }
 
+# No offer to become the default editor in the middle of a measurement. The setting is the
+# installed app's own, so it goes back to what it was when the script ends.
+ASKED=$(defaults read com.ivanjlm.textdown AskedToBecomeDefault 2>/dev/null || echo unset)
 defaults write com.ivanjlm.textdown AskedToBecomeDefault -bool true
+restore_asked() {
+  case "$ASKED" in
+    unset) defaults delete com.ivanjlm.textdown AskedToBecomeDefault 2>/dev/null || true ;;
+    0) defaults write com.ivanjlm.textdown AskedToBecomeDefault -bool false ;;
+  esac
+}
+trap restore_asked EXIT
 # A first launch registers the app and fills system caches; do not count it.
 open -a "$APP" "$DOCS/Sample.md"; sleep 3; quit_app
 
