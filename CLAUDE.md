@@ -9,7 +9,7 @@ Hacen falta Xcode 26.6 o posterior y XcodeGen (`brew install xcodegen`). El proy
 - `./scripts/test.sh`: genera el proyecto y lanza las pruebas unitarias sobre una compilación Debug (datos derivados en `build/Test`).
 - `./scripts/install.sh`: compila en Release en `build/DD`, firma, cierra el TextDown que esté abierto, sustituye `/Applications/TextDown.app`, la registra con `lsregister` y la abre con `--make-default` para pedir a macOS que sea la app predeterminada de Markdown y texto plano. macOS pide confirmar cada cambio en su propio diálogo. Con `--no-default` se salta ese último paso.
 - `./scripts/package.sh`: la misma compilación y firma, comprueba la firma y deja `dist/TextDown-<versión>.zip` para llevarlo a otro Mac.
-- `./scripts/benchmark.sh [ruta/a/TextDown.app]`: mide memoria, hilos y actividad en reposo con documentos que genera en `build/bench-docs`. Sin argumento compila antes una copia Release. Escribe `AskedToBecomeDefault` en las preferencias reales de `com.ivanjlm.textdown` y no lo deshace.
+- `./scripts/benchmark.sh [ruta/a/TextDown.app]`: mide memoria, hilos y actividad en reposo con documentos que genera en `build/bench-docs`. Sin argumento compila antes una copia Release. Mientras mide pone `AskedToBecomeDefault` en las preferencias reales de `com.ivanjlm.textdown`, para que la app no pregunte, y al terminar lo deja como estaba.
 - `./scripts/bump-version.sh major|minor|patch`: sube la versión en `project.yml` y abre una entrada con la fecha en `CHANGELOG.md`, que hay que rellenar.
 - `swift scripts/make-icon.swift`: redibuja el icono y escribe todos sus tamaños en el catálogo de recursos.
 
