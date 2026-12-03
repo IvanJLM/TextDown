@@ -4,6 +4,7 @@
 # Compare the numbers with the table in README.md after any change to rendering.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source scripts/private-temp.sh  # nothing stays in the Mac's temporary folders
 
 APP="${1:-}"
 if [[ -z "$APP" ]]; then
@@ -50,7 +51,7 @@ restore_asked() {
     0) defaults write com.ivanjlm.textdown AskedToBecomeDefault -bool false ;;
   esac
 }
-trap restore_asked EXIT
+trap 'private_temp_clean; restore_asked' EXIT
 # A first launch registers the app and fills system caches; do not count it.
 open -a "$APP" "$DOCS/Sample.md"; sleep 3; quit_app
 
